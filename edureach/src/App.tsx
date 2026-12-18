@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "./context/AuthContext";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -16,23 +17,19 @@ const WithNavbar = ({ children }: { children: React.ReactNode }) => (
 
 export default function App() {
   return (
-  <AuthProvider>
     <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={
+      <AuthProvider>
+        <Toaster position="top-center" />
+        <Routes>
+          <Route path="/" element={
             <WithNavbar>
               <HomePage />
-            </WithNavbar>
-          }
-        />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-      </Routes>
-      </BrowserRouter>
-      <FloatingChatButton />
-    
-  </AuthProvider>
-);
+              </WithNavbar>} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+        </Routes>
+        <FloatingChatButton />
+      </AuthProvider>
+    </BrowserRouter>
+  );
 }
